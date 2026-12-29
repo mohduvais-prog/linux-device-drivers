@@ -1,9 +1,6 @@
-ifneq ($(KERNELRELEASE),)
-obj-m += virtual_adc.o
-else
+obj-m += virtual_adc_readonly.o
 KDIR ?= /lib/modules/$(shell uname -r)/build
 all:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
 clean:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
-endif
