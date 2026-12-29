@@ -5,7 +5,6 @@ This educational Linux kernel module simulates an ADC. It does not access hardwa
 ## Interface
 
 - `/dev/virtual_adc_demo`: **read-only** character device. Each open returns one synthetic sample; the next read on the same open descriptor returns EOF.
-- There is **no `.write` callback**. The driver does not generate analog output.
 - `delay_ms`: read-only module parameter, set at module insertion (1 to 1000 milliseconds).
 - A counting semaphore starts with two permits, allowing two simultaneous simulated conversions. More concurrent readers wait.
 - `atomic_inc_return()` gives each completed conversion a sequence number.
